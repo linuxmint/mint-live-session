@@ -1,0 +1,13 @@
+[Unit]
+Description=Install and load the Broadcom wireless driver in the live session
+# Live sessions only: casper (Mint) or live-boot (LMDE)
+ConditionKernelCommandLine=|boot=casper
+ConditionKernelCommandLine=|boot=live
+After=NetworkManager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/linuxmint/mint-live-session/mint-live-drivers
+
+[Install]
+WantedBy=multi-user.target

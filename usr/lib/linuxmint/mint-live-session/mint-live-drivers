@@ -1,0 +1,37 @@
+#!/usr/bin/python3
+
+# Live session only: installs the broadcom-sta driver from the live medium and
+# loads it if mint-drivers says this computer needs it.
+
+import glob
+import os
+import subprocess
+
+print("mint-live-drivers: starting", flush=True)
+
+if "broadcom-sta-dkms" in subprocess.getoutput("mint-drivers"):
+    print("Broadcom drivers are needed, according to mint-drivers.", flush=True)
+    if "SecureBoot enabled" in subprocess.getoutput("mokutil --sb-state"):
+        print("Secure Boot detected. Skipping driver installations.", flush=True)
+    else:
+        print("Secure Boot is disabled.", flush=True)
+        POOLS = ("/cdrom/pool/non-free/b/broadcom-sta", "/lib/live/mount/medium/pool/non-free/b/broadcom-sta")
+        for path in POOLS:
+            if glob.glob(path + "/*.deb"):
+                # Path found..
+                print("Installing the broadcom-sta driver from %s" % path, flush=True)
+                # Install the drivers..
+                os.system("DEBIAN_FRONTEND=noninteractive dpkg -i %s/*.deb" % path)
+                # Unload all kernel modules otherwise loading wl will work but it won't bring up the device
+                os.system("modprobe -r b43")
+                os.system("modprobe -r b43legacy")
+                os.system("modprobe -r b44")
+                os.system("modprobe -r bcma")
+                os.system("modprobe -r brcm80211")
+                os.system("modprobe -r brcmsmac ssb")
+                os.system("modprobe -r wl")
+                # Load wl module
+                os.system("modprobe wl")
+                break
+
+print("mint-live-drivers: ending", flush=True)
