@@ -1,3 +1,9 @@
+mint-live-session (1.0.8) adrien; urgency=medium
+
+  * Add a service to install broadcom drivers
+
+ -- Clement Lefebvre <root@linuxmint.com>  Sun, 06 Dec 2026 11:41:56 +0000
+
 mint-live-session (1.0.7) adrien; urgency=medium
 
   * Create ~/Desktop in the live-session before moving the installer into it
